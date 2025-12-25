@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>RPN计算器使用手册</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #3498db; margin-top: 30px; }
+        h3 { color: #2980b9; margin-top: 20px; }
+        pre { background: #f5f5f5; padding: 15px; border-radius: 5px; overflow-x: auto; }
+        table { border-collapse: collapse; width: 80%; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        ul { line-height: 1.8; }
+    </style>
+</head>
+<body>
+    <h1>RPN计算器使用手册</h1>
+
+    <h2>1. 安装编译指南</h2>
+    <p><strong>环境要求</strong>：Ubuntu系统，已安装g++编译器（执行<code>sudo apt install g++</code>安装）</p>
+    <p><strong>编译步骤</strong>：</p>
+    <pre>
+# 进入代码目录
+cd /home/sgl1/rpn_calc
+# 编译生成可执行文件
+g++ rpn_calc.cpp -o rpn_calc
+    </pre>
+    <p>编译成功后，目录下会生成<code>rpn_calc</code>可执行文件。</p>
+
+    <h2>2. 基本使用示例</h2>
+    <pre>
+# 运行计算器
+./rpn_calc
+# 输入RPN表达式计算（示例）
+C++ RPN计算器 - 输入表达式或q退出
+> 3 4 + 5 *
+结果: 35
+> 10 2 3 + /
+结果: 2
+> show
+栈内容: [2]
+> clear
+栈已清空
+    </pre>
+
+    <h2>3. 支持的操作说明</h2>
+    <h3>3.1 四则运算</h3>
+    <ul>
+        <li><code>+</code>：加法（弹出栈顶两个数a、b，计算b+a后入栈）</li>
+        <li><code>-</code>：减法（弹出栈顶两个数a、b，计算b-a后入栈）</li>
+        <li><code>*</code>：乘法（弹出栈顶两个数a、b，计算b*a后入栈）</li>
+        <li><code>/</code>：除法（弹出栈顶两个数a、b，计算b/a后入栈，禁止除零）</li>
+    </ul>
+    <h3>3.2 栈操作</h3>
+    <ul>
+        <li><code>show</code>：显示当前栈内所有元素（从栈底到栈顶）</li>
+        <li><code>clear</code>：清空栈内所有元素</li>
+        <li><code>q</code>：退出计算器程序</li>
+    </ul>
+
+    <h2>4. 错误说明</h2>
+    <table>
+        <tr>
+            <th>错误类型</th>
+            <th>触发场景</th>
+            <th>解决方案</th>
+        </tr>
+        <tr>
+            <td>除零错误</td>
+            <td>执行<code>5 0 /</code>等除数为0的操作</td>
+            <td>确保除法操作的除数不为0</td>
+        </tr>
+        <tr>
+            <td>输入格式错误</td>
+            <td>输入非数字/非合法操作符（如<code>3 abc +</code>）</td>
+            <td>仅输入数字、四则运算符、栈指令</td>
+        </tr>
+        <tr>
+            <td>栈空错误</td>
+            <td>仅1个数执行<code>+</code>/<code>-</code>/<code>*</code>/<code>/</code>（如<code>5 +</code>）</td>
+            <td>补充足够的操作数后再执行运算</td>
+        </tr>
+    </table>
+
+    <h2>5. 输入输出示例</h2>
+    <pre>
+./rpn_calc
+C++ RPN计算器 - 输入表达式或q退出
+> 5 3 - 2 *
+结果: 4
+> 7 0 /
+错误：除零操作！
+> 1 2 3 show
+栈内容: [1, 2, 3]
+> clear
+栈已清空
+> q
+感谢使用RPN计算器！
+    </pre>
+</body>
+</html>
